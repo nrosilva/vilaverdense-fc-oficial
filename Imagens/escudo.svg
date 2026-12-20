@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 96" role="img" aria-label="Escudo do Vilaverdense">
+  <defs>
+    <linearGradient id="campo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#169447"/>
+      <stop offset="1" stop-color="#084e28"/>
+    </linearGradient>
+  </defs>
+  <path d="M6 4h68v50c0 20-13 34-34 40C19 88 6 74 6 54V4z" fill="#f4f1e6"/>
+  <path d="M10 8h60v46c0 17-11.4 30-30 35.6C21.4 84 10 71 10 54V8z" fill="url(#campo)"/>
+  <rect x="34" y="8" width="12" height="78" fill="#f7f6f1"/>
+  <path d="M40 28l10 16h-6.2V52h-7.6V44H30L40 28z" fill="#0b4a26"/>
+  <text x="40" y="70" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="700" fill="#f7f6f1" letter-spacing="1.4">1953</text>
+</svg>
