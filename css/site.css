@@ -246,6 +246,83 @@ h1, h2, .display {
   object-fit: contain;
   object-position: center;
 }
+.slide-event {
+  display: grid;
+  grid-template-columns: minmax(17rem, 0.95fr) minmax(16rem, 0.85fr);
+  height: 100%;
+  min-height: 0;
+  background: #04140c;
+}
+.slide-event::after { display: none; }
+.slide-event-copy {
+  display: flex;
+  align-items: flex-end;
+  min-height: 0;
+  padding: 1.5rem 0 6.2rem;
+  background: linear-gradient(180deg, #0a2416, #04140c 70%);
+}
+.slide-event-copy .wrap { width: min(34rem, calc(100% - 2rem)); }
+.slide-event-copy h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 6.4vw, 5rem);
+  max-width: 11ch;
+}
+.slide-event-copy h1 span { color: var(--gold); }
+.slide-event-photo {
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.1rem 1.3rem 4.4rem;
+  overflow: hidden;
+  background: #03140c;
+}
+.slide-event-photo img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+.event-call {
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.72fr) minmax(18rem, 1.15fr);
+  gap: 1.8rem;
+  align-items: center;
+}
+.event-call h2 {
+  margin: 0;
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+}
+#pais-filhos, #catalogo, #encomenda, #tamanhos { scroll-margin-top: 7.5rem; }
+.event-poster {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(227, 193, 90, 0.45);
+  background: #04140c;
+  cursor: pointer;
+}
+.event-poster img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+}
+.event-date {
+  margin: 0.2rem 0 0.8rem;
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  letter-spacing: 0.04em;
+  line-height: 0.9;
+  text-transform: uppercase;
+  color: var(--gold);
+}
 .slide::after {
   content: "";
   position: absolute;
@@ -476,6 +553,23 @@ h1, h2, .display {
   background: var(--deep);
 }
 .media-frame img { width: 100%; height: 100%; min-height: 340px; object-fit: cover; object-position: center 42%; }
+.stadium-video {
+  min-height: 0;
+  background: #04140c;
+}
+.stadium-video video {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  display: block;
+  background: #000;
+}
+.stadium-video .caption {
+  padding: 0.75rem 0.85rem 0.9rem;
+  color: rgba(243, 246, 242, 0.88);
+  background: #04140c;
+}
+.stadium-video .caption a { color: var(--gold); font-weight: 700; }
 
 .gallery { grid-template-columns: repeat(2, 1fr); }
 .photo-portrait { object-position: center 28%; }
@@ -682,6 +776,131 @@ h1, h2, .display {
 .page-hero.formacao { background-image: url("../public/images/formacao-equipa.jpg"); }
 .page-hero.cup { background-image: url("../public/images/formacao-cup.jpg"); }
 .page-hero.plantel { background-image: url("../public/images/formacao-plantel.jpg"); }
+.page-hero.loja { background-image: url("../public/images/estadio.jpg"); }
+.page-hero.captacoes { background-image: url("../public/images/formacao-plantel.jpg"); }
+.page-hero .actions { margin-top: 1.2rem; }
+
+.captacao-table-wrap { overflow-x: auto; }
+.captacao-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+.captacao-table th,
+.captacao-table td {
+  text-align: left;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.captacao-table th {
+  font-family: var(--display);
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--deep);
+  color: white;
+}
+.note {
+  margin: 1rem 0 0;
+  color: var(--muted);
+}
+.faq { display: grid; gap: 0.7rem; }
+.faq details {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 0.9rem 1rem;
+}
+.faq summary {
+  cursor: pointer;
+  font-weight: 800;
+}
+.faq p { margin: 0.6rem 0 0; color: var(--muted); }
+.form-result .btn-ghost { color: white; border-color: rgba(255, 255, 255, 0.45); }
+
+.shop-collections {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+.shop-collection {
+  position: relative;
+  min-height: 220px;
+  overflow: hidden;
+  background: var(--deep);
+  color: white;
+  text-decoration: none;
+}
+.shop-collection img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: center 28%;
+}
+.shop-collection span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.9rem 1rem;
+  background: linear-gradient(180deg, transparent, rgba(4, 20, 12, 0.92));
+  font-family: var(--display);
+  font-size: 1.6rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.shop-card {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border: 1px solid var(--line);
+}
+.shop-card[hidden] { display: none; }
+.shop-media {
+  height: 280px;
+  overflow: hidden;
+  background: var(--foam);
+}
+.shop-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+}
+.shop-body { padding: 1rem 1.05rem 1.15rem; display: grid; gap: 0.45rem; }
+.shop-body h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.55rem;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.shop-body p { margin: 0; color: var(--muted); }
+.shop-price {
+  color: var(--deep) !important;
+  font-weight: 800;
+}
+.shop-body .btn { justify-self: start; }
+.shop-sizes {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+.shop-sizes div {
+  border-top: 1px solid var(--line);
+  padding-top: 0.7rem;
+}
+.shop-sizes b {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.4rem;
+  text-transform: uppercase;
+}
+.shop-sizes span { color: var(--muted); }
 
 .prose { max-width: 44rem; }
 .form {
@@ -829,19 +1048,24 @@ input:focus, select:focus, textarea:focus {
     min-height: calc(100svh - 110px - 58px);
     height: calc(100svh - 110px - 58px);
   }
-  .slide-fair {
+  .slide-fair,
+  .slide-event {
     grid-template-columns: 1fr;
     grid-template-rows: minmax(0, 1.2fr) auto;
   }
-  .slide-fair-photo {
+  .slide-fair-photo,
+  .slide-event-photo {
     order: -1;
     padding: 0.7rem 0.8rem 0.35rem;
   }
-  .slide-fair-copy {
+  .slide-fair-copy,
+  .slide-event-copy {
     align-items: flex-start;
     padding: 0.7rem 0 4.8rem;
   }
-  .slide-fair-copy h1 { font-size: clamp(2.2rem, 10vw, 3.5rem); }
+  .slide-fair-copy h1,
+  .slide-event-copy h1 { font-size: clamp(2.2rem, 10vw, 3.5rem); }
+  .event-call { grid-template-columns: 1fr; }
   .slide-copy { bottom: 4.4rem; }
   .slide-copy h1 { font-size: clamp(2.35rem, 11vw, 3.8rem); }
   .lede { font-size: 0.98rem; }
@@ -851,6 +1075,7 @@ input:focus, select:focus, textarea:focus {
   }
   .partner.principal { grid-column: auto; }
   .partner-grid { grid-template-columns: 1fr 1fr; }
+  .shop-collections, .shop-grid { grid-template-columns: 1fr 1fr; }
   .section { padding: 3.2rem 0; }
   .topbar-inner p { display: none; }
   .mobile-bar { display: flex; }
@@ -862,9 +1087,10 @@ input:focus, select:focus, textarea:focus {
 @media (max-width: 640px) {
   .brand strong { font-size: 1.35rem; }
   .brand img { width: 48px; height: 48px; }
-  .gallery, .partner-grid, .news-grid { grid-template-columns: 1fr; }
+  .gallery, .partner-grid, .news-grid, .shop-collections, .shop-grid { grid-template-columns: 1fr; }
   .gallery button, .gallery button.is-wide { height: 240px; }
   .media-frame, .media-frame img { min-height: 240px; }
+  .stadium-video, .stadium-video video { min-height: 0; }
   .slide img { object-position: center 72%; }
   .slide img.photo-pitch { object-position: center 84%; }
   .slide img.photo-squad { object-position: center 32%; }
@@ -875,6 +1101,11 @@ input:focus, select:focus, textarea:focus {
 @media (max-height: 680px) {
   .slide-copy .lede { display: none; }
   .slide-copy .actions { margin-top: 0.8rem; }
+  .slide-event-copy { padding-bottom: 4.6rem; }
+  .slide-event-copy .lede { display: none; }
+  .slide-event-copy h1 { font-size: clamp(2.1rem, 8vw, 3.2rem); }
+  .slide-event-copy .actions { margin-top: 0.8rem; }
+  .slide-event-photo { padding-bottom: 3.6rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

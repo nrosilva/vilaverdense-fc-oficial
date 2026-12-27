@@ -262,6 +262,121 @@
     });
   }
 
+  function initLoja() {
+    var filtros = document.querySelector("[data-loja-filtros]");
+    var lista = document.querySelector("[data-loja]");
+    var vazio = document.querySelector("[data-loja-vazio]");
+    var form = document.querySelector("[data-loja-form]");
+    var produto = document.querySelector("[data-loja-produto]");
+
+    function filtrar(categoria) {
+      if (!lista) return;
+      var visiveis = 0;
+      lista.querySelectorAll(".shop-card").forEach(function (card) {
+        var mostrar = categoria === "todos" || card.getAttribute("data-categoria") === categoria;
+        card.hidden = !mostrar;
+        if (mostrar) visiveis += 1;
+      });
+      if (vazio) vazio.hidden = visiveis > 0;
+      if (filtros) {
+        filtros.querySelectorAll("button").forEach(function (botao) {
+          botao.classList.toggle("is-active", botao.getAttribute("data-categoria") === categoria);
+        });
+      }
+    }
+
+    if (filtros && lista) {
+      filtros.addEventListener("click", function (event) {
+        var botao = event.target.closest("button");
+        if (!botao) return;
+        filtrar(botao.getAttribute("data-categoria"));
+      });
+    }
+
+    document.querySelectorAll("[data-atalho]").forEach(function (atalho) {
+      atalho.addEventListener("click", function () {
+        filtrar(atalho.getAttribute("data-atalho"));
+      });
+    });
+
+    document.querySelectorAll("[data-pedir]").forEach(function (botao) {
+      botao.addEventListener("click", function () {
+        if (produto) produto.value = botao.getAttribute("data-pedir");
+        var destino = document.querySelector("#encomenda");
+        if (destino) destino.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (produto) produto.focus();
+      });
+    });
+
+    if (!form) return;
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var dados = new FormData(form);
+      var texto = [
+        "Encomenda da loja do Vilaverdense",
+        "Nome: " + dados.get("nome"),
+        "Telefone: " + dados.get("telefone"),
+        "Produto: " + dados.get("produto"),
+        "Tamanho: " + dados.get("tamanho"),
+        "Quantidade: " + dados.get("quantidade"),
+        "",
+        String(dados.get("mensagem") || "Sem nota.")
+      ].join("\n");
+      var result = document.querySelector("[data-loja-result]");
+      var output = document.querySelector("[data-loja-text]");
+      if (output) output.textContent = texto;
+      if (result) result.hidden = false;
+      var copy = document.querySelector("[data-loja-copy]");
+      if (copy) {
+        copy.onclick = function () {
+          navigator.clipboard.writeText(texto).then(function () {
+            copy.textContent = "Texto copiado";
+          });
+        };
+      }
+      if (result) result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  }
+
+  function initCaptacao() {
+    var form = document.querySelector("[data-captacao]");
+    if (!form) return;
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var dados = new FormData(form);
+      var texto = [
+        "Pedido de treino experimental — Vilaverdense",
+        "Atleta: " + dados.get("atleta"),
+        "Ano de nascimento: " + dados.get("nascimento"),
+        "Posição: " + (dados.get("posicao") || "—"),
+        "Encarregado: " + dados.get("encarregado"),
+        "Telefone: " + dados.get("telefone"),
+        "Email: " + (dados.get("email") || "—"),
+        "",
+        String(dados.get("mensagem") || "Sem nota.")
+      ].join("\n");
+      var result = document.querySelector("[data-captacao-result]");
+      var output = document.querySelector("[data-captacao-text]");
+      var email = document.querySelector("[data-captacao-email]");
+      if (output) output.textContent = texto;
+      if (email) {
+        email.href = "mailto:formacaovilaverdense@gmail.com?subject=" +
+          encodeURIComponent("Treino experimental — " + dados.get("atleta")) +
+          "&body=" + encodeURIComponent(texto);
+      }
+      if (result) result.hidden = false;
+      var copy = document.querySelector("[data-captacao-copy]");
+      if (copy) {
+        copy.onclick = function () {
+          navigator.clipboard.writeText(texto).then(function () {
+            copy.textContent = "Texto copiado";
+          });
+        };
+      }
+      if (result) result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  }
+
   function initYear() {
     document.querySelectorAll("[data-year]").forEach(function (node) {
       node.textContent = String(new Date().getFullYear());
@@ -276,5 +391,7 @@
   initLightbox();
   initPlantel();
   initForm();
+  initLoja();
+  initCaptacao();
   initYear();
 })();
